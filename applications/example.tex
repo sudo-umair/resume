@@ -1,0 +1,21 @@
+% One job application. Copy this file to applications/<company>.tex, edit it,
+% then build it:
+%
+%   ./letter.ps1 <company> -Open
+%   -> build/letters/muhammad-umair-cover-letter-<company>.pdf
+%
+% Everything in applications/ except this example is ignored by git, so
+% tailored letters stay out of the public repo.
+% In the text, escape LaTeX specials: \% \& \$ \# \_
+
+\def\company{Acme}                       % empty: "your team"
+\def\position{Senior Frontend Engineer}  % empty: "a full stack engineering role"
+\def\recipient{Hiring Manager}           % a name if the posting gives one, e.g. Ms Khan
+\def\focus{frontend}                     % frontend, mobile or fullstack: which work leads
+% \def\letterdate{1 December 2026}       % optional: fix the date; defaults to the build date
+
+% Why this company: two to four sentences tied to something specific in the
+% posting, and only claims the résumé backs up. Required when \company is set.
+\def\whyus{Acme's move to real-time collaborative editing is the kind of problem I enjoy: state that
+has to stay correct while several people change it at once. Your focus on performance budgets and
+an in-house design system matches what I do every day on Beyond Presence.}

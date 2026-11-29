@@ -12,4 +12,18 @@ Install Tectonic with `brew install tectonic` (macOS) or from its [GitHub releas
 
 - `src/_preamble.tex`: page layout, fonts and the macros for headings and entries
 - `src/index.tex`: the résumé content
-- `src/cover-letter.tex`: the cover letter; set `\company`, `\position` and `\recipient` at the top to tailor it, or leave them empty for a general letter
+- `src/cover-letter.tex`: the cover letter template; built as-is, it is a general letter
+
+## Tailored cover letters
+
+Each application gets its own file in `applications/`, which git ignores apart from `example.tex`, so tailored letters stay private.
+
+```powershell
+Copy-Item applications/example.tex applications/acme.tex   # then edit it
+./letter.ps1 acme -Open
+# -> build/letters/muhammad-umair-cover-letter-acme.pdf
+```
+
+An application sets the company, role, recipient and date, `\focus` (`frontend`, `mobile` or `fullstack`, which decides whose work leads) and `\whyus`, a short paragraph on why this company. The build stops if `\whyus` is missing once a company is set, if `\focus` is unknown, or if the letter runs past one page. `letter.ps1` needs PowerShell 7 (`pwsh`), which also runs on macOS.
+
+In Claude Code, `/cover-letter <job posting or URL>` writes the application file from the posting and builds it.

@@ -1,3 +1,6 @@
 build/
 *.log
 .DS_Store
+# Tailored letters stay private; only the example is tracked.
+applications/*
+!applications/example.tex
