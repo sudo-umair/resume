@@ -11,3 +11,13 @@ inputs = [
     "index.tex",
     "_postamble.tex",
 ]
+
+# -> build/muhammad-umair-cover-letter/muhammad-umair-cover-letter.pdf
+[[output]]
+name = "muhammad-umair-cover-letter"
+type = "pdf"
+inputs = [
+    "_preamble.tex",
+    "cover-letter.tex",
+    "_postamble.tex",
+]

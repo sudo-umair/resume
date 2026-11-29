@@ -1,0 +1,56 @@
+% Cover letter. Same header and type as the résumé, with wider margins and
+% looser leading so the prose reads like a letter.
+%
+% Tailor it per application: fill in the three values below and the
+% opening and closing lines adapt. Left empty, the letter stays general.
+\def\company{}                 % e.g. Acme
+\def\position{}                % e.g. Senior Frontend Engineer
+\def\recipient{Hiring Manager} % e.g. Ms Khan
+
+\geometry{margin=22mm, top=14mm, bottom=16mm}
+\hypersetup{
+  pdftitle   = {Muhammad Umair - Cover Letter},
+  pdfsubject = {Cover letter - Full Stack Engineer},
+}
+
+\begin{document}
+\header
+
+\vspace{18pt}
+\fontsize{10.5}{15.5}\selectfont
+\setlength{\parskip}{8pt}
+
+{\color{muted}\today}
+
+Dear \recipient,
+
+I'd like to apply for \ifx\position\empty a full stack engineering role\else the \position{} role\fi{}
+\ifx\company\empty on your team\else at \company\fi. I'm a full stack engineer with 5+ years of
+shipping production web, mobile and TV apps with React, Next.js, React Native and Node, and I do my
+best work on products where the hard parts sit below the interface.
+
+At Codejunkie I build production platforms for clients such as Beyond Presence, whose
+hyper-realistic AI video agents run on the dashboard, agent-creation flows and live LiveKit (WebRTC)
+avatar calls I built. Alongside the features, I set up a reusable Storybook component library and a
+Playwright suite with over 90\% coverage, cut load times by 30\% across client apps, and mentor
+junior developers through 100+ code reviews and the team's engineering practices.
+
+Before that I led the React Native app on cureVision, an MDR-certified handheld wound scanner. That
+meant writing Java native modules to drive its depth camera, flash and temperature sensor, keeping
+the depth pipeline fast across the bridge, and building offline-first sync with chunked, retried
+uploads for clinics with unreliable connections. The same habit shows in my own projects: SalatHub
+runs four clients, including an Android TV app, on one locked-down Supabase backend, and Mailcamp
+coordinates campaign sending in Postgres alone, with atomic claims and advisory locks instead of a
+queue.
+
+What ties this together is care for the parts users never see: correctness under concurrency,
+apps that keep working offline, and tests that let a team ship with confidence. I'm looking for a
+full-time role where I can bring that to a product people rely on, and I'd welcome the chance to
+talk about how I could help \ifx\company\empty your team\else\company\fi. Case studies for each
+project are on my portfolio at \href{https://umair-dev.vercel.app}{umair-dev.vercel.app}.
+
+Thank you for your time and consideration.
+
+Sincerely,\par
+\vspace{2pt}
+{\bfseries Muhammad Umair}\par
