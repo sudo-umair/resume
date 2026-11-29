@@ -1,6 +1,7 @@
-% Layout for a one-page, ATS-friendly résumé.
+% Layout for a one-page, ATS-friendly résumé, also used by the cover letter.
 % Single column, real text only (no icons, tables or text in graphics),
 % so applicant tracking systems can parse every line.
+% Each document opens with \begin{document}\header after this file.
 
 \documentclass[10pt]{article}
 
@@ -65,4 +66,19 @@
 % \skill{Area}{List}
 \newcommand{\skill}[2]{{\bfseries #1:}\hspace{0.35em}#2\par}
 
-\begin{document}
+% --- Header -------------------------------------------------------------
+% Name, title and contact details, shared by the résumé and cover letter.
+\newcommand{\header}{%
+  {\fontsize{24}{26}\selectfont\bfseries Muhammad Umair}\par
+  \vspace{2pt}
+  {\color{accent}\bfseries Full Stack Engineer \textbar{} React, Next.js, React Native, Node}\par
+  \vspace{3pt}
+  % Two deliberate lines: how to reach me, then where to see my work.
+  {\small\color{muted}%
+  Rawalpindi, Pakistan\sep
+  \href{tel:+923092611414}{+92 309 2611414}\sep
+  \href{mailto:muhammadumair523@gmail.com}{muhammadumair523@gmail.com}\par
+  \href{https://umair-dev.vercel.app}{umair-dev.vercel.app}\sep
+  \href{https://github.com/sudo-umair}{github.com/sudo-umair}\sep
+  \href{https://www.linkedin.com/in/sudo-umair/}{linkedin.com/in/sudo-umair}\par}%
+}
