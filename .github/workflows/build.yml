@@ -43,16 +43,24 @@ jobs:
       - name: Build PDF
         run: tectonic -X build --keep-logs
 
-      - name: Check it is one page
+      - name: Check each document is one page
         run: |
-          pages=$(grep -o '([0-9]* page' build/muhammad-umair-resume/muhammad-umair-resume.log | grep -o '[0-9]*')
-          echo "Pages: $pages"
-          test "$pages" = "1" || { echo "::error::The résumé is $pages pages; it must fit on one."; exit 1; }
+          for doc in muhammad-umair-resume muhammad-umair-cover-letter; do
+            pages=$(grep -o '([0-9]* page' "build/$doc/$doc.log" | grep -o '[0-9]*')
+            echo "$doc: $pages page(s)"
+            test "$pages" = "1" || { echo "::error::$doc is $pages pages; it must fit on one."; exit 1; }
+          done
 
       - uses: actions/upload-artifact@v4
         with:
           name: muhammad-umair-resume
           path: build/muhammad-umair-resume/muhammad-umair-resume.pdf
+
+      # Built and checked here, but not published: each letter is tailored per application.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: muhammad-umair-cover-letter
+          path: build/muhammad-umair-cover-letter/muhammad-umair-cover-letter.pdf
 
   # Publish the PDF to one rolling release with a stable download URL:
   # https://github.com/sudo-umair/resume/releases/download/resume/muhammad-umair-resume.pdf
