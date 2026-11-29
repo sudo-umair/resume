@@ -43,6 +43,11 @@ jobs:
       - name: Build PDF
         run: tectonic -X build --keep-logs
 
+      # Exercises the per-application path (letter.ps1 and the template's
+      # \company/\focus/\whyus checks) on the tracked example.
+      - name: Build the example tailored letter
+        run: pwsh ./letter.ps1 example
+
       - name: Check each document is one page
         run: |
           for doc in muhammad-umair-resume muhammad-umair-cover-letter; do
