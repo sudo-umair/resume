@@ -1,17 +1,62 @@
-% Cover letter. Same header and type as the résumé, with wider margins and
-% looser leading so the prose reads like a letter.
+% Cover letter template. Same header and type as the résumé, with wider
+% margins and looser leading so the prose reads like a letter.
 %
-% Tailor it per application: fill in the three values below and the
-% opening and closing lines adapt. Left empty, the letter stays general.
-\def\company{}                 % e.g. Acme
-\def\position{}                % e.g. Senior Frontend Engineer
-\def\recipient{Hiring Manager} % e.g. Ms Khan
+%   tectonic -X build        the general letter: nothing below is set
+%   ./letter.ps1 <name>      a tailored letter: applications/<name>.tex is read
+%                            before this file and sets the values below
+%
+% Facts here must stay in step with the résumé (src/index.tex).
+
+% --- Values an application file can set ---------------------------------
+% \providecommand* keeps a value that is already set, and makes each default
+% a short macro so \ifx can compare it with \empty.
+\newcommand*{\monthname}{\ifcase\month\or January\or February\or March\or April\or May\or June\or
+  July\or August\or September\or October\or November\or December\fi}
+\providecommand*{\company}{}                % empty: "your team"
+\providecommand*{\position}{}               % empty: "a full stack engineering role"
+\providecommand*{\recipient}{Hiring Manager}
+\providecommand*{\focus}{fullstack}         % frontend, mobile or fullstack: which work leads
+\providecommand*{\whyus}{}                  % why this company; required once \company is set
+\providecommand*{\letterdate}{\number\day\space\monthname\space\number\year}
+
+% Stop the build rather than send a half-tailored letter.
+\def\focusfrontend{frontend}
+\def\focusmobile{mobile}
+\def\focusfullstack{fullstack}
+\ifx\focus\focusfrontend\else\ifx\focus\focusmobile\else\ifx\focus\focusfullstack\else
+  \errmessage{Unknown \string\focus: use frontend, mobile or fullstack}%
+\fi\fi\fi
+\ifx\company\empty\else\ifx\whyus\empty
+  \errmessage{\string\company\space is set but \string\whyus\space is empty: say why this company}%
+\fi\fi
 
 \geometry{margin=22mm, top=14mm, bottom=16mm}
 \hypersetup{
   pdftitle   = {Muhammad Umair - Cover Letter},
   pdfsubject = {Cover letter - Full Stack Engineer},
 }
+
+% --- Body paragraphs ----------------------------------------------------
+% Each stands on its own, so \focus can reorder them.
+\newcommand{\paraWeb}{%
+At Codejunkie I'm the lead frontend engineer on Beyond Presence, whose hyper-realistic AI video
+avatars run on the Studio dashboard I rebuilt and the LiveKit (WebRTC) call app I built, with
+white-label themes and embeds. I added real-time avatar background replacement in the browser with
+MediaPipe and WebGL2, built the Bey design system, and run Playwright call tests on production.
+Across client apps I cut load times by 30\% and raised Lighthouse performance scores from 60 to 90+,
+and I mentor junior developers through 100+ code reviews and the team's engineering practices.}
+
+\newcommand{\paraMobile}{%
+On mobile, I led the React Native app on cureVision, an MDR-certified handheld wound scanner. That
+meant writing Java native modules to drive its depth camera, flash and temperature sensor, keeping
+the depth pipeline fast across the bridge, and building offline-first sync with chunked, retried
+uploads for clinics with unreliable connections. I also built Equal Access, an accessibility-first
+app for people with disabilities, in four languages with right-to-left support.}
+
+\newcommand{\paraProjects}{%
+Outside client work I build products end to end. SalatHub runs four clients, including an Android
+TV app, on one locked-down Supabase backend, and Mailcamp coordinates campaign sending in Postgres
+alone, with atomic claims and advisory locks instead of a queue.}
 
 \begin{document}
 \header
@@ -20,7 +65,7 @@
 \fontsize{10.5}{15.5}\selectfont
 \setlength{\parskip}{8pt}
 
-{\color{muted}\today}
+{\color{muted}\letterdate}
 
 Dear \recipient,
 
@@ -29,20 +74,16 @@ I'd like to apply for \ifx\position\empty a full stack engineering role\else the
 shipping production web, mobile and TV apps with React, Next.js, React Native and Node, and I do my
 best work on products where the hard parts sit below the interface.
 
-At Codejunkie I'm the lead frontend engineer on Beyond Presence, whose hyper-realistic AI video
-avatars run on the Studio dashboard I rebuilt and the LiveKit (WebRTC) call app I built, with
-white-label themes and embeds. I added real-time avatar background replacement in the browser with
-MediaPipe and WebGL2, built the Bey design system, and run Playwright call tests on production.
-Across client apps I cut load times by 30\% and raised Lighthouse performance scores from 60 to 90+,
-and I mentor junior developers through 100+ code reviews and the team's engineering practices.
+\ifx\whyus\empty\else\whyus\par\fi
 
-Before that I led the React Native app on cureVision, an MDR-certified handheld wound scanner. That
-meant writing Java native modules to drive its depth camera, flash and temperature sensor, keeping
-the depth pipeline fast across the bridge, and building offline-first sync with chunked, retried
-uploads for clinics with unreliable connections. The same habit shows in my own projects: SalatHub
-runs four clients, including an Android TV app, on one locked-down Supabase backend, and Mailcamp
-coordinates campaign sending in Postgres alone, with atomic claims and advisory locks instead of a
-queue.
+% frontend: web, mobile, projects | mobile: mobile, web, projects | fullstack: web, projects, mobile
+\ifx\focus\focusmobile
+  \paraMobile\par\paraWeb\par\paraProjects\par
+\else\ifx\focus\focusfrontend
+  \paraWeb\par\paraMobile\par\paraProjects\par
+\else
+  \paraWeb\par\paraProjects\par\paraMobile\par
+\fi\fi
 
 What ties this together is care for the parts users never see: correctness under concurrency,
 apps that keep working offline, and tests that let a team ship with confidence. I'm looking for a
