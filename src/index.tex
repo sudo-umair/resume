@@ -9,23 +9,23 @@ from real-time AI avatar calls to React Native on custom medical hardware. Open 
 % --- Experience ---------------------------------------------------------
 % Scope and impact here; technical depth lives in Projects.
 \section{Experience}
-\role{Mid-Senior Full Stack Engineer}{Codejunkie}{Islamabad, Pakistan}{Mar 2024 -- Present}
+\role{Full Stack Engineer}{Codejunkie}{Islamabad, Pakistan}{Mar 2024 -- Present}
 \begin{itemize}
-  \item Build web platforms for clients including Beyond Presence (AI avatars) and Frontline Global (travel safety).
+  \item Lead frontend engineer on Beyond Presence (AI avatars): rebuilt its dashboard and built its video call app.
   \item Integrated Pakistan's Federal Board of Revenue (FBR) e-invoicing API into BetterBooks, an AI bookkeeping app.
-  \item Cut load times by 30\% and raised Lighthouse performance scores from 60 to 90+ across client apps.
-  \item Mentor 3+ junior developers, run 100+ code reviews and set the team's engineering practices.
+  \item Build client web platforms, including Frontline Global (travel safety).
+  \item Mentored 3 junior developers and interns, completed 100+ code reviews and set the team's engineering practices.
 \end{itemize}
 
 \role{React Native Engineer}{Codejunkie}{Islamabad, Pakistan}{Feb 2023 -- Mar 2024}
 \begin{itemize}
-  \item Shipped 3+ React Native apps with thousands of users, including cureVision, an MDR-certified wound scanner.
+  \item Led the React Native app for cureVision, an MDR-certified handheld wound scanner.
   \item Built Equal Access, an accessibility-first app for people with disabilities in four languages, including RTL.
 \end{itemize}
 
 \role{Full Stack Engineer}{Freelance}{Remote}{Aug 2021 -- Present}
 \begin{itemize}
-  \item Delivered 15+ web and mobile apps for clients across industries, from APIs to React and React Native frontends.
+  \item Build web and mobile apps for clients, from APIs to React and React Native frontends.
 \end{itemize}
 
 % --- Projects -----------------------------------------------------------
@@ -34,8 +34,8 @@ from real-time AI avatar calls to React Native on custom medical hardware. Open 
   {React 19, TypeScript, TanStack Query, Zustand, LiveKit / WebRTC, MediaPipe, WebGL2, Storybook, Playwright}
   {\href{https://umair-dev.vercel.app/work/beyond-presence}{umair-dev.vercel.app/work/beyond-presence}}
 \begin{itemize}
-  \item Rebuilt Studio, the dashboard for AI video avatars and agents, and built the LiveKit call app with white-label themes and embeds.
-  \item Real-time avatar background replacement in the browser (MediaPipe, WebGL2), the Bey design system and Playwright call tests on production.
+  \item Rebuilt Studio, the dashboard for AI video avatars and agents, with a redesigned UI, simpler workflows and dark mode, backed by the Bey design system I built.
+  \item Built the LiveKit call app with white-label themes, embeds and in-browser background replacement (MediaPipe, WebGL2), covered by Playwright call tests on production.
 \end{itemize}
 
 \project{cureVision}{Lead React Native developer}
@@ -50,18 +50,18 @@ from real-time AI avatar calls to React Native on custom medical hardware. Open 
   {React 19, TypeScript, Supabase (Postgres, RLS, Realtime, Edge Functions), Expo, react-native-tvos, EAS}
   {\href{https://umair-dev.vercel.app/work/salathub}{umair-dev.vercel.app/work/salathub}}
 \begin{itemize}
-  \item Mosque platform with four clients on one Supabase backend: an admin console, browser displays, SalatHub TV on Google Play, and the Alkhairia mobile app on the App Store and Google Play.
-  \item Locked displays down to screen-code SECURITY DEFINER functions, kept them live with a content-free realtime revision counter, and shared one prayer engine between the browser and Deno edge functions.
-  \item Ended false prayer-time alerts by diffing settings, not cached times; built TV D-pad focus and hourly OTA.
-  \item Built Stripe yearly plans with limits enforced in Postgres, and displays that keep running offline, even on older TVs.
+  \item Built a mosque platform with four clients on one Supabase backend: an admin console, browser displays, an Android TV app, and the Alkhairia mobile app on the App Store and Google Play.
+  \item Restricted public displays to database functions that require a screen code, with content-free live updates.
+  \item Kept displays running offline, even on older TVs, and shared one prayer-time engine between browser and server.
+  \item Built Stripe yearly plans with limits enforced in Postgres.
 \end{itemize}
 
 \project{Mailcamp}{Sole developer}
   {React 19, TanStack Query, Express 5 on Bun, Prisma, PostgreSQL, Postal, Stripe, AWS}
   {\href{https://umair-dev.vercel.app/work/mailcamp}{umair-dev.vercel.app/work/mailcamp}}
 \begin{itemize}
-  \item Email platform with campaign sending coordinated in Postgres alone (atomic claims, lease renewal), no queue.
-  \item Race-free quotas via advisory locks, HMAC-signed tracking links and idempotent Stripe and Postal webhooks.
+  \item Built an email platform that coordinates campaign sending in Postgres (atomic claims, leases), with no queue.
+  \item Prevented quota races with advisory locks, and made Stripe and Postal webhooks idempotent so retries are safe.
 \end{itemize}
 
 % --- Skills -------------------------------------------------------------
